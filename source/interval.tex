@@ -1,0 +1,65 @@
+\section{The interval quotient}\label{sec:base}
+
+\begin{thm}\label{thm:base}
+On the flat ten-torus $B$ of Section~\ref{sec:realization}, the
+$C^\infty$ autonomous Tonelli Lagrangian
+\[
+ L_B(\xi,\dot\xi)=\tfrac12|\dot\xi-V(\xi)|^2+U(\xi)
+\]
+has critical value zero in class zero. Its entire Mather quotient is
+homeomorphic to $[0,1]$. The inverse parameter from this quotient
+to $[0,1]$ is Lipschitz. Every static class meets the support of a
+minimizing measure and the zero-cost flow has no periodic orbit.
+\end{thm}
+\begin{proof}
+Lemma~\ref{lem:codes} gives full zero-cost orbits and hence the
+normalization. In the quotient the continuous assignment
+$\omega\mapsto[p(\omega,0)]$ is constant on the fibers of $\pi$.
+Since a continuous surjection from a compact space to a Hausdorff space
+is a quotient map, this gives a continuous map from $K$. By
+\eqref{eq:chargebase} and boundedness of $U$, for any two codes
+$x,x'$ over $z,z'$ we have
+\begin{equation}\label{eq:lower}
+ |\tau(z')-\tau(z)|\le C h_B(x,x').
+\end{equation}
+Indeed $D\le C\int L_B$. This proves injectivity and the Lipschitz
+property for the inverse parameter.
+
+Each static class is closed and invariant by Lemma~\ref{lem:action}.
+Its intersection with the section is a nonempty compact invariant
+set for the return homeomorphism. It contains a minimal compact invariant
+subset, by taking a minimal element under inclusion using compactness.
+Every point of a minimal set is recurrent in both directions, since
+its forward and backward limit sets are nonempty invariant compact
+subsets. Its projection to $\theta$ is the entire circle by irrationality.
+Thus this class contains a bi-recurrent point over $\theta_*$. By
+Lemma~\ref{lem:codes} it is one of the classes just constructed.
+
+Time averages on a class yield an invariant probability of zero cost
+on its velocity graph. This graph is invariant under the Euler--Lagrange
+flow on the class, since both first derivatives of the nonnegative
+integrand vanish along its zero-cost trajectories. Such a probability
+minimizes the action. Finally periodicity would require a return after
+an integer number of turns of $t$, contrary to irrationality of $\alpha$.
+\end{proof}
+
+\begin{cor}\label{cor:cube}
+For each positive integer $k$ a smooth autonomous Tonelli Lagrangian
+on a torus of dimension $10k$ has Mather quotient homeomorphic to
+$[0,1]^k$. The quotient has positive $k$-dimensional Hausdorff measure.
+\end{cor}
+\begin{proof}
+Take the sum of the $k$ Lagrangians on independent factors. Projection
+to each factor gives the lower bound on each inverse coordinate by
+\eqref{eq:lower}. For synchronization, let $a$ be any Aubry point for a cost
+of the form \eqref{eq:cost}. From each point of its compact class one
+can reach $a$ with cost $<\eps$ in time at most $C_\eps$, uniformly
+by compactness and short connections. Follow the zero-cost orbit from
+$a$ to its position at time $T-C_\eps$ and choose such a return of
+duration $s\le C_\eps$. Traverse the first orbit piece in time $T-s$.
+Its cost is $O(C_\eps^2/(T-C_\eps))$. This proves $A_T(a,a)\to0$.
+Appending a fixed path from $a$ to $y$ with cost close to $\Phi(a,y)$
+proves $A_T(a,y)\to h(a,y)$. Since costs at prescribed time add, the
+product has exactly the product Aubry set and the sum quotient metric.
+The Lipschitz surjection to the Euclidean cube gives the measure claim.
+\end{proof}

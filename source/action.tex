@@ -1,0 +1,80 @@
+\section{Action and recurrence}\label{sec:action}
+
+We use the autonomous conventions of \cite{FFR}. Fix a smooth Tonelli
+Lagrangian on a compact connected torus, a smooth closed form $\eta$
+and the critical value $\alpha_L([\eta])$. The relevant integrand is
+$\mathcal L=L-\eta+\alpha_L([\eta])$, with $\eta$ evaluated on velocity.
+In this paper it will have the form
+\begin{equation}\label{eq:cost}
+ \mathcal L(x,v)=\tfrac12|v-V(x)|_{g_x}^2+U(x),\qquad U\ge0
+\end{equation}
+for a smooth metric and smooth data. Each example has a full orbit of
+$V$ with $U=0$. This verifies the normalization. The integrand is
+nonnegative, whereas any smaller added constant gives negative action
+on a closed curve by following that orbit for a long time and returning
+in one unit of time at uniformly bounded cost. Equivalently, one can
+use the least constant for which there exists a dominated function.
+
+Let $A_T(x,y)$ be the infimum of the action of $\mathcal L$ on absolutely
+continuous paths from $x$ to $y$ in time $T$. Write
+\[
+ \Phi(x,y)=\inf_{T>0} A_T(x,y),\qquad h(x,y)=\liminf_{T\to\infty} A_T(x,y).
+\]
+The projected Aubry set is $\cA=\{x:h(x,x)=0\}$. The Mather quotient
+is its metric quotient for $d_{\cA}(x,y)=h(x,y)+h(y,x)$.
+We call the equivalence classes before taking the quotient static classes.
+
+\begin{lem}\label{lem:action}
+For \eqref{eq:cost} the following facts hold.
+\begin{enumerate}
+\item $\Phi$ and $h$ are finite, nonnegative and Lipschitz. If $a\in\cA$,
+then $h(a,y)=\Phi(a,y)$ and $h(y,a)=\Phi(y,a)$.
+\item Each static class is closed, is invariant under the flow of $V$,
+and is contained in $\{U=0\}$. Recurrent points of full zero-cost orbits
+are in $\cA$.
+\item If $a\in\cA$, the function $\Phi(a,\cdot)$ is a backward weak KAM
+solution. If $U=0$ identically, constants are also solutions.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Travel at unit speed gives $\Phi(x,y)\le C d(x,y)$. Concatenation gives
+the triangle inequality and permits either end of a long path to be
+modified at this cost. The full zero-cost orbit supplies a uniform
+bound for long times by joining to it and leaving it in bounded time.
+This proves continuity with the stated modulus. Nearly free long loops
+at $a$ inserted before or after a finite path give the equalities in (1).
+
+Given $h(a,a)=0$, take long loops with action tending to zero. On any
+fixed initial or final time interval they converge uniformly to the
+forward or backward $V$ orbit through $a$, by Gronwall's inequality
+and the $L^2$ velocity bound. Hence $U$ vanishes along that orbit.
+Discarding the interval and using continuity gives zero return cost
+in the other direction as well. Concatenation proves invariance,
+and continuity gives closedness. Recurrence gives long loops by a
+short connection whose cost tends to zero.
+
+For $u(y)=\Phi(a,y)$, concatenation gives $u(y)\le u(x)+A_T(x,y)$.
+Taking the last $T$ units of arbitrarily long paths approaching
+$h(a,y)=u(y)$ proves the reverse inequality after infimizing over $x$.
+This is the backward weak KAM fixed point property for every $T$.
+If $U\equiv0$, ending an exact orbit at $y$ gives the same property for
+constants.
+\end{proof}
+
+\smallhead{Two useful estimates}
+If a single zero-cost trajectory has one specified point as a backward
+limit point and another as a forward limit point, the Peierls cost
+in that order is zero, by short connections. Also, a segment of an exact zero-cost trajectory of length
+one may be made to end at a point at distance $\delta$ from its terminal
+point at cost $O(\delta^2)$. In flat torus coordinates add a linear
+interpolation from zero to the short displacement. The velocity error
+is $O(\delta)$, and $U=O(\delta^2)$ by Taylor's theorem at its zeros.
+The same reasoning applies to changing the starting point. In particular
+on recurrent zero-cost points one has
+\begin{equation}\label{eq:quadratic}
+ h(x,y)+h(y,x)\le C d(x,y)^2
+\end{equation}
+by applying this modification on the last unit of long returns.
+A Lipschitz path consisting of such points lies in one static class,
+by subdivision. These elementary arguments also work for constant
+positive time rescalings of the zero-cost trajectories.

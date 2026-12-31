@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.15in,top=1.18in,bottom=1.12in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{rgb}{0.065,0.175,0.255}
+\definecolor{accent}{rgb}{0.48,0.12,0.25}
+\definecolor{muted}{rgb}{0.29,0.35,0.4}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+pdftitle={Which spaces occur as smooth Mather quotients?},pdfauthor={Akram Younso (project director and contact)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Smooth Mather quotients}
+\fancyhead[R]{\small\color{muted}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyfoot[L]{\footnotesize\color{muted}Preprint v1.1 \quad / \quad 31 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheoremstyle{result}{10pt}{10pt}{\itshape}{}{\bfseries\color{accent}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\st}{\mathop{\rm spt}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Cl}{\operatorname{Clust}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\opt}{\operatorname{Opt}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\smallhead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\figpdf}[2]{\par\medskip\noindent\hfil\XeTeXpdffile "#1" width #2\hfil\par}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.2pt}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\raggedbottom
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\OO}{O(h^\infty)}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\spec}{\operatorname{spr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\smin}{\operatorname*{arg\,min}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Del}{\Delta}
+
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\hk}{\mathsf h}
+
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\bd}{\partial}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\price}{\mathfrak a}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\g}{\gamma}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\xx}{\mathbf x}
+\begin{document}
+\input{front}
+\input{action}
+\input{obstruction}
+\input{arc}
+\input{clock}
+\input{symbols}
+\input{detect}
+\input{coding}
+\input{interval}
+\input{flow}
+\input{wall}
+\input{motion}
+\input{metric}
+\input{discussion}
+\input{universal}
+\input{notes}
+\end{document}

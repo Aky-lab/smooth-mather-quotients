@@ -1,0 +1,118 @@
+\section{Metric size and regularity}\label{sec:dimension}
+
+The small extra exclusion in the proof of Lemma~\ref{lem:schedule}
+gives an exact Hausdorff dimension for the examples. Write $d_*(s,t)$
+for any of the three quotient metrics on the parameter interval
+(Theorems~\ref{thm:base}, \ref{thm:flow}, \ref{thm:metric} at $c=0$).
+
+\begin{thm}\label{thm:dimension}
+For every compact interval $J\subset(0,1)$ and $2<q<p=9/4$,
+\begin{equation}\label{eq:metricbounds}
+ c_{q,J}|s-t|^{q/p}\le d_*(s,t)\le C |s-t|^{2/p}
+ \qquad(s,t\in J).
+\end{equation}
+The upper bound holds on $[0,1]$ in all three examples. The lower
+bound holds there too for $L_B$. Each quotient has Hausdorff dimension
+$9/8$, and every nontrivial subarc has this dimension.
+\end{thm}
+\begin{proof}
+We can and do choose $\theta_*$ also satisfying the following property.
+For all sufficiently large $n$, no slot between times $-n$ and $n$
+belongs to a test of order $>n$. This follows by the first
+Borel--Cantelli lemma since
+$\sum_n(2n+1)\sum_{j>n}2L_j\delta_j<\infty$.
+Consequently if two addresses have their first $n$ digits in common,
+the canonical representatives with $w_0=0$ agree in their letters
+on that window. Their distance in the ambient torus is at most
+$C(b^{-n}+H^{-n})$ by \eqref{eq:horseshoe}. The same holds for
+their radial lifts with fixed direction. As $H>b$, the quotient
+diameter of each level-$n$ parameter interval is at most $C b^{-2n}$
+by \eqref{eq:quadratic}, including the endpoints by either suitable
+address. Any two parameters at distance at most $M^{-n}$ lie in at
+most two adjacent such intervals. This gives the upper bound. The
+metric lift in Section~\ref{sec:metric} changes it by at most a fixed
+factor.
+
+For the other direction, the largest inserted test in a stage-$n$
+occurrence has order at most $\sqrt n$. The cumulative exponents of
+the linear parts on $w$ never exceed zero and return to zero at the end
+of every complete test, by induction. At any slot of the outer test at
+most one maximal insertion is partially traversed. Its entire length
+is at most $5\sqrt n$. Thus any segment product in \eqref{eq:replay}
+has norm at most $b^{n+1+5\sqrt n}$. The proof of
+Lemma~\ref{lem:detection} now works with the larger threshold for
+large $n$
+\[
+ e_n'=b^{-2n-12\sqrt n}.
+\]
+Indeed the error is bounded by $C n^7 b^{1-\sqrt n}$ and the
+clock and penalty inequalities still hold. Apply
+Theorem~\ref{thm:charge} with exponent $q$ and with the metric
+$|s-t|^{q/p}$ on the range of $\tau$ instead of absolute value.
+Its proof uses only the triangle inequality and
+$|\tau(k)-\tau(k')|^{q/p}\le C d(k,k')^q$.
+The sum in \eqref{eq:budget} converges since $q>2$. This gives
+\eqref{eq:chargebase} with left side raised to $q/p$ and proves the
+lower bound for $L_B$.
+
+For $L_X$ each static class at an interior parameter lies entirely in
+$r=0$ over its own $z$. In fact any point with $r>0$ would have a
+forward limit class at the outer stationary set or over $o$ at
+positive radius, by monotonicity and \eqref{eq:R}. Both are the
+endpoint class by the same minimal-set argument as in
+Lemma~\ref{lem:image}. Use backward time for $r<0$. At $r=0$ on
+a class confined there, $z$ is constant along each orbit. Applying
+the minimal-set argument in its orbit closure identifies its parameter.
+
+Choose an open neighborhood of these classes for $s\in J$ on which
+$|r|<1/2$ and $f_0f_1$ is bounded below by a positive constant.
+Sufficiently cheap paths between the canonical representatives for
+$s,t\in J$ with $|s-t|$ sufficiently small stay in this neighborhood.
+Otherwise take a sequence of costs and parameter distances tending
+to zero with an intermediate point outside. Pass to limits of the
+endpoints and the intermediate point. The endpoints are in the same
+class by continuity. The two parts of the path give zero free-time
+costs in succession by continuity of $\Phi$. Concatenating with
+arbitrarily long returns in the endpoint class puts the intermediate
+limit in it too, a contradiction. On the neighborhood
+\eqref{eq:drift} bounds the entire base cost by the squared velocity
+cost, since both endpoint radii have $r=0$. The improved
+\eqref{eq:chargebase} applies. Costs bounded below by a fixed positive
+constant are harmless, and separated parameter pairs are covered by
+compactness and injectivity. This proves \eqref{eq:metricbounds}.
+Use comparability for the metric lift. The bounds imply dimension
+at most $p/2$ and at least $p/q$ on any nontrivial interior subinterval.
+Let $q\downarrow2$.
+\end{proof}
+
+\begin{cor}\label{cor:smooth}
+For the chain-transitive field $X$ every $C^{2,\beta}$ critical
+subsolution, $1/4<\beta\le1$, is constant. In particular no smooth
+critical subsolution is strict off the Aubry set, even though a smooth
+critical solution exists.
+\end{cor}
+\begin{proof}
+For such a function $u$ the inequality is
+$Xu+\tfrac12|Du|^2\le0$. Thus $u$ is dominated by the action by
+integration and is constant on each static class. Since the classes
+are invariant, $Du=0$ there. For two nearby points $x,y$ of the
+Aubry set Taylor's formula from $x$, using $Du(y)=Du(x)=0$, gives
+$|u(y)-u(x)|\le C d(x,y)^{2+\beta}$. Indeed the first derivative
+expansion bounds $|D^2u(x)(y-x)|$ by $C d(x,y)^{1+\beta}$ in flat
+coordinates. On each level-$n$ parameter interval the two endpoints
+can be represented at distance $O(b^{-n})$ as above. Summing over
+the $b^{pn}$ intervals, or any consecutive portion, proves equality
+of the values on the entire quotient as $2+\beta>p$.
+The forward and backward limit sets of each orbit contain recurrent
+points, by existence of compact minimal subsets. These points are
+Aubry. Since $u$ is nonincreasing on each orbit and its two limiting
+values agree, it is constant everywhere.
+\end{proof}
+
+\smallhead{Scope}
+These examples concern high-dimensional smooth systems. They do not
+settle the smallest possible dimension, the real analytic case, or
+generic diffusion. The construction depends essentially on arbitrarily
+fine smooth prescriptions. The estimates use the strict summability
+in \eqref{eq:budget}. They do not decide whether a smooth example can
+have quotient isometric to a Euclidean interval.

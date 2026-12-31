@@ -1,0 +1,123 @@
+\section{Chain recurrence and a perturbation}\label{sec:motion}
+
+An $(\eps,T)$ chain is a finite sequence of flow segments of durations
+at least $T$, each followed by a jump of size less than $\eps$ to
+the next starting point or to the specified target. Chain transitivity
+means that all ordered pairs can be joined for every $\eps,T>0$.
+
+\begin{thm}\label{thm:fathi}
+Every point of $P$ is chain recurrent for $X$, and the flow is chain
+transitive. Nevertheless $\cA_X\ne P$ and there are nonconstant backward
+weak KAM solutions for $L_X$ at zero. These conclusions also hold for
+the nowhere vanishing vector field $(X,1)$ on $P\times\T$.
+\end{thm}
+\begin{proof}
+A pair with zero Peierls cost for $L_X$ can be joined by
+$(\eps,T)$ chains. Indeed divide a long path of small cost into intervals
+of lengths in $[T,2T]$. On each, the exact orbit from the starting point
+has endpoint error at most $C_T$ times the square root of the total cost.
+Fix $\eps,T$. Mutual chain accessibility is therefore an equivalence
+relation on $\cA_X$ containing each static class. Its equivalence classes
+are relatively open, by continuity of a first flow segment under changes
+of its starting point and the strict last jump inequality. Their images
+are open in the quotient, since the continuous surjection from a compact
+space to this metric space is a quotient map. Connectedness from
+Theorem~\ref{thm:flow} gives a single equivalence class there.
+
+From any point in the annulus one can reach $S_+$ at arbitrarily small
+cost. Add a constant outward speed $\sigma>0$ in the radial unit direction,
+keeping the other equations, and stop at radius one. The duration is
+at most $1/\sigma$ and the squared cost at most $\sigma$. In reversed
+time the same argument reaches $S_-$ by an inward speed. Waiting at these
+stationary sets gives arbitrarily long paths. Thus any point can chain
+to $S_+$ and be reached by chains from $S_-$. This proves chain transitivity.
+
+Choose $z$ outside the box $\norm z_\infty\le2$ and any point of the
+annulus over this $z$. Its forward and backward limit sets lie in
+$S_+$ and $S_-$ respectively. Indeed an interior limiting radius would
+give an invariant set at that radius with $R=0$, since the radius is
+monotone. At $r\ne0$ this contradicts the choice of $z$. At $r=0$ it
+would require an entire $V$ orbit with $U=0$ outside the admissible box,
+which is impossible at a section visit. Such a point cannot belong
+to $\cA_X$, for its closed invariant static class would contain points
+of both distinct endpoint classes. This excludes an open set.
+By Lemma~\ref{lem:action} the function $\Phi(a,\cdot)$ for $a\in S_+$
+is a nonconstant solution, since it vanishes at $a$ and is positive on
+$S_-$.
+
+For the product, the additional circle may follow speed one with any
+desired endpoint correction of size at most $1/2$ spread evenly over
+a long travel time. This adds cost $O(1/T_*)$ in duration $T_*$. It
+follows by projection and this upper bound that the Peierls cost is
+exactly the base cost. Thus the quotient and the preceding chain
+argument are unchanged.
+\end{proof}
+
+\begin{thm}\label{thm:perturb}
+For every real $c\ne0$, the Peierls cost of $L_{X_c}$ vanishes on
+$P\times P$. In particular the projected Aubry set is the whole torus
+and the quotient is one point.
+\end{thm}
+\begin{proof}
+Write $\kappa=|c|$. On the stationary sets all connections within
+each set are arbitrarily cheap by moving slowly. From any point of the
+annulus we can still reach $S_+$ at arbitrarily small cost, and likewise
+reach the point from $S_-$. To see this, rotate the direction of $q$
+slowly to one with $\cos\varphi=\operatorname{sign}(c)$, following
+the other equations of $X_c$ exactly. A rotation at speed at most
+$\sigma$ through at most $2\pi$ costs at most $2\pi\sigma$ in squared
+velocity error since $|q|\le1$. The smooth radial equation keeps the
+orbit in the open annulus for finite time. At the final direction its
+radial speed is nonnegative, so apply the extra outward speed used above.
+Use the reverse field and the same target direction to reach the inner
+stationary set in backward time. These arguments also give passage from
+$S_-$ to $S_+$, starting in a favorable direction and using the extra
+speed from the center.
+
+It remains to pass from $S_+$ to $S_-$. Choose the direction
+$\sin\varphi=\operatorname{sign}(c)$, so the added term in the parentheses
+of \eqref{eq:radial} is $-\kappa r$. Uniformly for $|r|\le1/2$ we have
+\[
+ 0\le R(\xi,r)\le U(\xi)+C r^2 .
+\]
+Choose $0<d<1/4$ with $Cd^2<\kappa d/4$, and
+$0<\eta<\kappa d/4$. For any base path with $U\le\eta$, the closed
+interval $[-d,d]$ is forward invariant under the radial equation
+in this direction, by strict inward signs at its ends. Throughout it
+$\lambda=1$.
+
+Use the endpoint states $a_0,a_1$ from Lemma~\ref{lem:tolerance}.
+Start at the outer boundary with base $a_0$ and the chosen direction.
+While $r\ge d$, follow the base equation exactly and add an inward
+radial speed $\sigma$. The base follows the $a_0$ orbit with a time
+change and $z=o$, so $R=U\le\eta/4$ here. The uncontrolled radial
+component is inward or zero. The squared cost to enter the interval
+is at most $\sigma$. Stop the extra speed there. Wait for a return
+of the base arbitrarily near $a_0$ and correct its last unit to end
+at $a_0$ itself. This costs arbitrarily little and preserves $U\le\eta$.
+Throughout this correction solve the radial equation exactly along
+the corrected base path. Now use Lemma~\ref{lem:tolerance} to reach
+$a_1$ with $U\le\eta$ and arbitrarily small squared velocity cost,
+again solving the radial equation along that path. The whole passage
+stays in $[-d,d]$.
+
+At $a_1$ rotate slowly from the current direction to
+$\cos\varphi=-\operatorname{sign}(c)$ along the quarter circle on which
+$c\cos\varphi\le0$ and $c\sin\varphi\ge0$. The base now follows the $a_1$
+orbit with a time change and $z=e$. The upper bound $r\le d$ persists,
+since at $r=d$ the added term satisfies
+\[
+ c(2\cos\varphi-d\sin\varphi)\le-\kappa d,
+\]
+and $R\le\eta/4+Cd^2$. No lower bound is needed. Once the rotation
+ends the additional term is $-2\kappa$. For $r\le0$ one has
+$R=U\le\eta/4$ by $z=e$, and for $0\le r\le d$ one has
+$R\le\eta/4+Cd^2$. Hence the remaining radial speed is inward or zero.
+A final added inward speed $\sigma$ reaches the center at squared cost
+at most $\sigma$. All rotations and corrections can have arbitrarily
+small total cost. The radial controls above are speeds in $|q|$,
+so there is no singular cost at $q=0$.
+
+Concatenation through the stationary sets and arbitrarily long waiting
+there prove the assertion.
+\end{proof}

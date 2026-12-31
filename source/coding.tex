@@ -1,0 +1,101 @@
+\section{Realizing zero and small costs}\label{sec:coding}
+
+We first construct actual trajectories on $B$. Fix one phase
+$\theta_*$ which is free, avoids all slot endpoints under iteration,
+and has the following recurrence property. For the full schedule and
+for each schedule truncated to stages at most $j$, record at every time
+the free symbol or the prescribed operation. At $R$ and $D$ also record
+which digit position of the corresponding word it uses, numbering $D$
+in reverse. For each fixed schedule there are arbitrarily large positive
+and negative return times to the free set for which the phase approaches
+$\theta_*$ and these records agree on arbitrarily long centered windows.
+
+Such phases have full measure in the free set. Indeed almost every
+free phase visits that set unboundedly in both time directions by
+Poincar\'e recurrence. The records on this invariant full-measure part
+of the union of the iterates of the free set are measurable by
+Lemma~\ref{lem:schedule}. All assignments in a finite gap between
+free times are made by finitely many stages. Apply recurrence in both
+directions to intersections of the free set, finite record cylinders
+and a countable base of phase intervals, for the countably many schedules.
+Remove also the null set of endpoint orbits. This choice is independent
+of the address.
+
+\begin{lem}\label{lem:codes}
+For every address $\omega$ and $w_0\in[-4,4]^3$ there is a section
+state $p(\omega,w_0)$ at $\theta_*$ over $z=\pi\omega$ with $w=w_0$,
+continuous in its two arguments. Its orbit is recurrent in both directions
+and has $U=0$. All these states over one $z$ are in the same static
+class for $\tfrac12|\dot\xi-V|^2+U$.
+
+Moreover every bi-recurrent section state at $\theta_*$ on an entire
+orbit with $U=0$ lies in one of these classes.
+\end{lem}
+\begin{proof}
+Use $I$ in free slots. In every test use the indicated digits of
+$\omega$ and their reverse. Prescribe $w=w_0$ at all free times.
+Between them the successive complete blocks restore this value by
+Lemma~\ref{lem:exact}. This constructs a bi-infinite admissible orbit,
+with the remaining coordinates given by \eqref{eq:horseshoe}.
+Each fixed symbol depends on only finitely many digits. Continuity
+and both recurrences follow from the series and the choice of phase.
+
+For a fixed address the points with different $w_0$ are connected
+by Lipschitz segments of recurrent points, so use \eqref{eq:quadratic}.
+If two orbits over $\theta_*$ have the same $z,w$ there, splice the
+letters with negative indices of one to the letters with nonnegative
+indices of the other. The $w$ equations still hold, and
+\eqref{eq:horseshoe} gives valid strip coordinates. The new orbit
+approaches the first orbit in negative time and the second in positive
+time at section hits. Bi-recurrence and short connections give zero
+Peierls cost. Interchange the orbits for the reverse cost. This applies
+both to different addresses over one point and to any other admissible
+bi-recurrent input with matching $z,w$. For the latter, $z\in K$
+follows from Lemma~\ref{lem:detection} on arbitrarily long zero-cost
+blocks. The zero condition on $W$ ensures all strip and phase conditions.
+\end{proof}
+
+We will also need a version in which an arbitrarily small \emph{fixed}
+tolerance is allowed on $U$, while the velocity cost must still tend
+to zero.
+
+\begin{lem}[Movement with a fixed tolerance]\label{lem:tolerance}
+For every $\eta>0$ there is a finite $j$ and there are two bi-recurrent
+section points $a_0,a_1$ over $o,e$ respectively with $U^{(j)}=0$
+along their entire orbits. For every $\eps>0$ one can go from $a_0$
+to $a_1$ along a finite path $\xi$ satisfying
+\[
+ U(\xi(s))\le\eta\quad\text{for all }s,\qquad
+ \int|\dot\xi-V(\xi)|^2\dd s<\eps .
+\]
+The entire two endpoint orbits have $U\le\eta/4$.
+\end{lem}
+\begin{proof}
+Choose $j$ with $\norm{U-U^{(j)}}_\infty<\eta/4$. For each address
+use exactly the preceding construction with the truncated schedule,
+$w_0=0$ and $z$ now anywhere in the open ball
+$\mathcal O_\omega=B(\pi\omega,b^{-j-1})$. At every read in an order
+$n\le j$ test there is at most an additional $b^n b^{-j-1}\le1/b$
+of error relative to the construction at $\pi\omega$. All restrictions
+are still satisfied, since the margin in the converse of
+Lemma~\ref{lem:exact} exceeds this error. The returns retrace the same
+operations and restore the starting state exactly. This also proves
+the assertion inductively for nested insertions, using the initial
+bound $\norm w_\infty\le4$ at each insertion. Thus the entire trajectories
+have $U^{(j)}=0$ and both recurrences. The section points depend on $z$
+by changing only that coordinate.
+
+Within one such ball move along a line in arbitrarily many equal small
+increments. At a given point take a long return and change its last unit
+to end at the next point. By choosing the return error smaller than
+the increment, the squared velocity cost is at most a constant times
+the squared increment, and the entire corrected piece still meets
+$U\le\eta$ by uniform continuity. Summing costs and refining gives
+arbitrarily small cost. At a point common to two balls, the splicing
+argument in Lemma~\ref{lem:codes} gives passage between the two
+codes along orbits with $U^{(j)}=0$, up to vanishing corrections at both
+ends. Make the corrections on fixed units of time, so $U\le\eta$ and
+the squared velocity cost tends to zero. A finite chain of overlapping
+balls joins the endpoint codes by connectedness of $K$. Concatenate
+the finitely many passages.
+\end{proof}

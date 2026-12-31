@@ -1,0 +1,78 @@
+\section{Scheduling all the tests}\label{sec:clock}
+
+Write $\theta\in\T=\R/\Z$, $T\theta=\theta+\alpha$, where
+$\alpha=(\sqrt5-1)/2$. For integers $n\ge16$ let
+\[
+ L_n=4n+4+\lfloor n/16\rfloor,\qquad
+ \delta_n=10^{-9}n^{-6}.
+\]
+We will prescribe one type at every point of certain open arcs. A point
+of the circle outside all prescribed arcs is called free.
+
+\begin{lem}\label{lem:schedule}
+There are open arcs $J_n$ of radius $\delta_n$ with the following
+properties.
+\begin{enumerate}
+\item All $L_n$ arcs $T^iJ_n$ for $0\le i<L_n$ at the same stage
+have disjoint closures. Each has one prescribed type and overlapping
+arcs always prescribe the same type.
+\item Whenever an orbit starts in $J_n$, the next $L_n$ slots, including
+the starting slot, are the order-$n$ test \eqref{eq:word} with idle steps
+and earlier tests inserted. The slots of earlier tests may themselves
+be nested. Each of the $L_n$ slots has its own stage-$n$ prescription,
+including those inherited from earlier tests.
+\item The free set has positive Lebesgue measure. Any orbit visiting it
+unboundedly in both time directions decomposes into free slots and
+finite maximal tests, with the indicated insertions.
+\item From any phase one hits the concentric arc of radius $\delta_n/4$
+within $P_n=O(n^{12})$ nonnegative steps.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For the distance to the nearest integer one has
+$\norm{q\alpha}_{\T}\ge 1/(4q)$ for $q\ge1$. Indeed the product of
+$q\alpha-m$ and its algebraic conjugate is a nonzero integer, and the
+conjugate has absolute value at most $4q$ for nearest $m$. This ensures
+disjointness within a stage. The sum of lengths of all slots is bounded by
+$\sum_{n\ge16}2L_n\delta_n<10^{-6}$.
+
+Choose the center at stage $n$ by averaging over the circle.
+Exclude the positions where the first or the last slot center belongs to
+any old arc, a set of measure at most $2\cdot10^{-6}$. The expected number
+of occupied centers is at most $10^{-6}L_n$, so the set where this number
+exceeds $\lfloor n/16\rfloor$ has measure at most $80\cdot10^{-6}$.
+Finally exclude every position with any of its $L_n$ centers within
+$3\delta_n$ of any old endpoint. The measure excluded here is at most
+$12\delta_n L_n\sum_{16\le j<n} L_j<1/10$. We may even exclude
+positions having a center in any previous slot of order $j>\sqrt n$,
+at additional cost at most
+$L_n\sum_{j>\sqrt n}2L_j\delta_j<1/10$, summing only over stages
+$j\ge16$. Make this further exclusion for Section~\ref{sec:dimension}.
+Thus a center remains.
+Membership in every old arc is constant throughout each new slot,
+and the two extreme slots are untouched.
+
+In orbit time an earlier test meeting this new block lies entirely
+inside it. Otherwise it would occupy one of the extreme slots. By
+induction two intersecting test blocks are nested, since same-stage
+occurrences are disjoint. The occupied slots are the union of complete
+maximal earlier blocks. Put \eqref{eq:word} in the first $4n+4$ vacant
+slots in order and fill the remaining vacancies with $I$. Copy the old
+types on all occupied slots. This proves the first two assertions.
+Every occupied orbit time belongs to a test occurrence since each slot
+is a translate of a starting arc. Between successive free times only
+finitely many stages can occur, as their lengths tend to infinity.
+This proves the decomposition.
+
+For the last assertion, by the pigeonhole principle there is
+$1\le q\le Q=\lceil 16/\delta_n\rceil$ with
+$1/(4Q)\le\norm{q\alpha}_{\T}\le1/Q$. Taking up to $4Q+1$ successive
+steps of this size in the resulting direction covers a full turn with
+gaps at most $1/Q$. Thus one can take $P_n=Q(4Q+1)$.
+\end{proof}
+
+A distinction in this construction will matter for stability. An arc at
+an old stage can be visited very close to its boundary. To enforce a new
+test we use the fresh prescription on \emph{each} translate of its own
+starting arc. Hence a visit to the inner quarter of this arc enforces
+the whole test with a margin controlled by the new stage alone.

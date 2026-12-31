@@ -1,0 +1,109 @@
+\section{Smooth realization on a torus}\label{sec:realization}
+
+The section has coordinates $(\theta,z,w,u,v)$ with dimensions
+$1,3,3,1,1$. Use the unit circle for $\theta$ and flat coordinate tori
+of side $100b$ for all other entries. Call this section $S$ and put
+$B=S\times\T$ with time coordinate $t$ on the last circle.
+The large periods just provide coordinate charts containing the boxes
+below. Write $Z$ for the torus of the $z$ coordinate. It contains $K$
+isometrically.
+
+Number the individual letters $\ell=1,\ldots,N$, set $d_\ell=3\ell$,
+$H=4N+4$, and use the strips
+\[
+ u\in U_\ell=[d_\ell/H,(d_\ell+1)/H],\qquad v\in[0,1].
+\]
+The remaining admissibility conditions in strip $\ell$ are
+$\norm z_\infty\le2$, $\norm w_\infty\le4$ and, for a $D$ letter,
+$\dist(w,[o,e])\le1/5$. These conditions, without any phase restriction,
+define disjoint compact sets $B_\ell\subset S$.
+
+\begin{lem}\label{lem:susp}
+There is a smooth vector field $V$ on $B$ with $\dot t=1$, $\dot z=0$
+and all coordinates of $S$ at rest for $0\le t\le1/4$. The return map
+$F$ at $t=0$ acts by $T$ on $\theta$ everywhere and near each $B_\ell$
+by
+\begin{equation}\label{eq:symbols}
+ z'=z,\qquad w'=G_\ell(z,w),\qquad
+ u'=Hu-d_\ell,\qquad v'=(v+d_\ell)/H ,
+\end{equation}
+where $G_\ell$ is the operation in Section~\ref{sec:arc}. On each strip
+these formulas hold in the large coordinate charts, without wrapping.
+\end{lem}
+\begin{proof}
+First ignore the terms $\pm z$ in $A,S$ and the $\theta$ rotation.
+In the five coordinates $(w,u,v)$ use the boxes with
+$\norm w_\infty\le5$, $Hu-d_\ell\in[-1/4,5/4]$,
+$v\in[-1/4,5/4]$. They are disjoint by $u$. Their specified affine
+images are disjoint by $v$, and are contained strictly in the chart.
+The linear parts have positive determinant.
+
+Here are details of extension to an isotopy. Slightly enlarge the boxes
+while preserving both disjointness properties. Shrink all of them about
+their centers, move their centers first to distinct auxiliary points and
+then to their target centers, one at a time along smooth paths missing all
+stationary centers. Such paths exist inside an open rectangular chart in
+dimension at least two. The finitely many paths have positive clearance
+from those stationary centers and the chart boundary. At the target centers
+change each linear part along a path in the positive-determinant linear
+group, still at the small scale. Choose the shrink factor sufficiently
+small for the moves and these bounded paths of matrices. Finally expand
+inside the disjoint target boxes. This gives a smooth family of embeddings
+of the enlarged boxes, using smooth time changes constant near the ends
+of each step. On their images the reparametrized velocities define a
+time-dependent vector field. Multiply there by transported smooth cutoffs
+equal to one near the original boxes and supported inside the enlargements.
+Extension by zero and integration realize the affine prescriptions on
+neighborhoods of the original boxes.
+
+Now add the translations in $w$ for $A,S$ by a shear depending on the
+target $v$ and on $z$. Use disjoint cutoffs in the target $v$ intervals
+and a smooth periodic vector equal to $z$ on a neighborhood of the
+specified $z$ box. This shear has a linear isotopy in its size. Include
+the constant rotation in $\theta$, leaving $z$ fixed throughout. Run the
+isotopy in a compact subinterval of $(1/4,1)$, smoothly at rest before
+and after it, and add $\dot t=1$.
+\end{proof}
+
+There is a smooth nonnegative function $W$ on $S$ with the following
+properties.
+\begin{enumerate}
+\item Its zeros lie in the $B_\ell$. Within these sets $W=0$ precisely
+when all prescriptions at $\theta$ are obeyed.
+\item On a fixed neighborhood of $B_\ell$, a wrong type at a point in
+the concentric half of any stage-$n$ slot costs $W\ge2^{-n}$.
+\item There are truncations $0\le W^{(j)}\le W$ enforcing only stages
+$n\le j$ with the same box constraints, converging in $C^\infty$ to $W$.
+\end{enumerate}
+Indeed, take a smooth nonnegative function zero exactly on $\bigcup B_\ell$.
+For any closed set this can be made by summing positive bumps on a
+countable cover of its complement, taking the $j$th term of $C^j$ norm at
+most $2^{-j}$. Use disjoint smooth cutoffs equal to one on neighborhoods
+of the $B_\ell$. For each wrong type add, multiplied by its strip cutoff,
+a bump of height $2^{-n}$ on the corresponding slot, positive inside,
+one times its height on the concentric half, and zero outside. Use one
+fixed smooth shape rescaled by $\delta_n$. The $C^k$ norms at stage $n$
+sum to at most $C_k L_n2^{-n}\delta_n^{-k}$, a summable sequence for
+every $k$. Truncate this last series to obtain $W^{(j)}$.
+
+Choose $0\le\chi\le1$ smooth, supported inside $(0,1/4)$, of positive
+integral. On $B$ let
+\[
+ U(x,t)=\chi(t)W(x),\qquad U^{(j)}(x,t)=\chi(t)W^{(j)}(x),
+ \qquad x\in S .
+\]
+Thus $U$ tests the section state during an interval in which the
+uncontrolled section coordinates are constant. All functions and fields
+from here on are smooth on compact manifolds.
+
+\smallhead{Coding both time directions}
+For any two-sided sequence of letters $(\ell_i)_{i\in\Z}$ the unique
+bounded coordinates in the strips satisfying \eqref{eq:symbols} are
+\begin{equation}\label{eq:horseshoe}
+ u_i=\sum_{j\ge0}d_{\ell_{i+j}}H^{-j-1},\qquad
+ v_i=\sum_{j\ge1}d_{\ell_{i-j}}H^{-j}.
+\end{equation}
+They lie in $U_{\ell_i}\times[0,1]$. This follows by substitution
+and iteration. Their dependence on the sequence is continuous.
+We will use \eqref{eq:horseshoe} to construct exact orbits. For the lower
+bound on cost we will use the actual letter at every step separately.

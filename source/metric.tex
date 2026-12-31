@@ -1,0 +1,87 @@
+\section{One Riemannian metric}\label{sec:metric}
+
+On $M=P\times\T^2$ use angle coordinates $s,t'$ on the two additional
+unit circles. Define a smooth Riemannian metric by
+\begin{equation}\label{eq:metric}
+ \norm{(v,a,b)}_g^2=|v-aX(x)-bY(x)|^2+a^2+b^2 .
+\end{equation}
+Let $L_g=\tfrac12\norm{\cdot}_g^2$, $\eta_c=\mathrm ds+c\,\mathrm dt'$.
+The identity
+\begin{equation}\label{eq:complete}
+ L_g-\eta_c+\tfrac12(1+c^2)
+ =\tfrac12\big(|v-aX-bY|^2+(a-1)^2+(b-c)^2\big)
+\end{equation}
+shows that $\alpha_g([\eta_c])=(1+c^2)/2$. The right side vanishes
+on the velocity graph $(X_c,1,c)$ and is uniformly comparable to
+$|v-X_c|^2+(a-1)^2+(b-c)^2$. Indeed the corresponding linear shear
+and its inverse are uniformly bounded on the compact base.
+
+\begin{thm}\label{thm:metric}
+For the metric \eqref{eq:metric} on the fourteen-torus the following
+statements hold.
+\begin{enumerate}
+\item At the integral class $[\eta_0]$ the projected Aubry set is proper
+and the Mather quotient is homeomorphic to an interval. At every
+$[\eta_c]$ with $c\ne0$, the projected Aubry set is all of $M$ and the
+quotient is one point.
+\item The projected and lifted Aubry sets are not upper semicontinuous
+as functions of cohomology. The union of the lifted Aubry sets over
+\emph{all} cohomology classes, the tiered Aubry set of $L_g$, is not
+closed in $TM$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Projection of a path bounds the base cost from below up to a fixed
+factor as in \eqref{eq:complete}. Conversely lift any long base path,
+using speeds $1,c$ with endpoint corrections of order inverse duration.
+The resulting normalized cost is bounded by a constant times the base
+cost plus $O(1/T_*)$. Thus the Peierls costs upstairs and on $P$ are
+comparable under projection. Use Theorems~\ref{thm:flow},
+\ref{thm:fathi} and \ref{thm:perturb}. In particular the upstairs
+projected sets are the corresponding products with $\T^2$.
+
+We recall two standard facts about the lifted Aubry set
+\cite{FFR,Arnaud}. Its orbits calibrate critical weak KAM solutions,
+so the normalized action over a positive time equals the increment
+of a bounded function. Above a projected Aubry point the velocity is
+determined by the differential of any critical subsolution via the
+Legendre transform. For \eqref{eq:complete} one may use the constant
+subsolution, giving precisely $(X_c,1,c)$. Equivalently, a static orbit
+for a nonnegative normalized integrand has zero action on every segment,
+as its action equals minus the free-time cost of returning.
+
+Choose $x\in P$ in the annulus with $z$ outside the admissible box as
+in Theorem~\ref{thm:fathi}, and fix the two added angles. The vectors
+$(X_c(x),1,c)$ over this point for $c\ne0$ converge to
+$\nu=(X(x),1,0)$, outside the lifted Aubry set at $[\eta_0]$. To verify
+the assertion about the entire union we must exclude membership at every
+other class as well.
+
+Suppose $\nu$ were in the lifted Aubry set for a constant one-form
+$\sigma$ representing some class, and denote its $\mathrm ds$ coefficient
+by $\sigma_s$. The geodesic starting at $\nu$ follows the velocity graph
+$(X,1,0)$, because both first derivatives of the normalized integrand in
+\eqref{eq:complete} vanish along that graph for $c=0$. Along this
+trajectory $L_g=1/2$ and the velocity in $P$ tends to zero since the
+forward limit set lies in $S_+$. Dividing the calibration identity
+for $\sigma$ by time gives
+\[
+ \alpha_g([\sigma])=\sigma_s-\tfrac12 .
+\]
+On the stationary region over $S_+$ the metric is the product flat
+metric. Moving only in $s$ at speed $\sigma_s$ gives
+$\alpha_g([\sigma])\ge\sigma_s^2/2$, by boundedness of a dominated
+function along arbitrarily long paths. Thus $\sigma_s=1$.
+For every other coordinate there is a full coordinate circle in that
+region. For the two disk coordinates choose the transverse coordinate
+outside the disk. Move along such a circle at any speed $d$ and in $s$
+at speed one. The same domination bound gives
+$d^2/2-\sigma_i d\ge0$ for every $d$. Hence $\sigma_i=0$ for each
+remaining coefficient. This forces $\sigma=\eta_0$, already excluded.
+\end{proof}
+
+The same proof with only the $s$ circle and the metric
+$|v-aX|^2+a^2$ gives a Riemannian example with interval quotient
+on a thirteen-torus. The second circle in \eqref{eq:metric} allows
+one to see the discontinuity by varying a closed form while leaving
+the Lagrangian fixed.

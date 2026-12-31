@@ -1,0 +1,114 @@
+\section{The cost of evading the tests}\label{sec:detect}
+
+We prove the estimate even with an eighth power of the smooth penalty.
+For an absolutely continuous path $\xi:[0,T_*]\to B$, write
+\begin{equation}\label{eq:basecost}
+ D(\xi)=\int_0^{T_*}\big(|\dot\xi-V(\xi)|^2+U(\xi)^8\big)\dd s .
+\end{equation}
+
+\begin{lem}[Sampling]\label{lem:sampling}
+If $D(\xi)$ is sufficiently small, a long path can be sampled at consecutive
+integer values of its lifted $t$ coordinate, with unsampled initial and
+final pieces of length at most two each. A full step has duration in
+$[1/2,2]$. With sampled section states $x_i$ and costs $a_i$ given by
+\eqref{eq:basecost} on the full steps,
+\begin{equation}\label{eq:step}
+ d(x_{i+1},F x_i)\le C\sqrt{a_i},\qquad W(x_i)\le C a_i^{1/8}.
+\end{equation}
+If both ends are on the section and $T_*$ is large, the actual endpoints
+may be used.
+\end{lem}
+\begin{proof}
+On every subinterval of length $\ell$ and cost $a$, the lifted time
+increment differs from $\ell$ by at most $\sqrt{\ell a}$. Hence the
+first successive hits of the intervening integer levels work, and the
+last hit may be replaced by the endpoint when its level is integral.
+The bound also gives $|\ell-1|\le\sqrt{2a}$ on a full step. By the
+Lipschitz bound on $V$ and Gronwall's inequality, the path differs from
+the exact trajectory from that step's start by at most $C\sqrt a$
+throughout the step. This proves the first inequality. On an interval
+of fixed positive length within the first quarter of an exact step,
+$U$ is at least $cW(x_i)$ for some $c>0$. By Lipschitz continuity of
+$U$, the $L^8$ bound along the path there gives
+$cW(x_i)\le C(a_i^{1/8}+\sqrt{a_i})$.
+\end{proof}
+
+\begin{lem}[Detection]\label{lem:detection}
+For all sufficiently large $n$, put $H_n=P_n+L_n+1$ with $P_n$ as in
+Lemma~\ref{lem:schedule}. If $H_n$ successive steps satisfy
+\eqref{eq:step} and have total cost at most $2^{-35n}$, then the
+$z$ coordinates throughout those steps, including the final sample,
+are within $C b^{-n}$ of $K$.
+\end{lem}
+\begin{proof}
+Relabel the steps starting at zero. The $z$ coordinate changes by at
+most $C\sqrt{a_i}$ and $\theta$ follows the rotation with errors of
+this same size. Throughout the block the total variation of $z$ and the
+maximum phase error relative to exact rotation are bounded by
+\begin{equation}\label{eq:clockerror}
+ \Delta_n=C\sqrt{H_n}\,2^{-35n/2}=o(b^{-n}).
+\end{equation}
+Since $W(x_i)\le C2^{-35n/8}$, compactness puts every sampled input
+in disjoint fixed neighborhoods of the $B_\ell$ where the formulas and
+penalty bounds apply. Shrink these neighborhoods in advance to ensure
+$\norm w_\infty<9/2$ and $\dist(w,[o,e])<9/40$ at $D$ inputs.
+The exact rotation hits the inner quarter of $J_n$ within $P_n$ steps.
+The next $L_n$ input phases are inside the corresponding concentric
+halves, since $\Delta_n<\delta_n/4$. Thus every type of the scheduled
+block is correct, by $C2^{-35n/8}<2^{-n}$. This includes every slot
+occupied by an earlier test.
+
+It remains to show that errors in this particular block cannot conceal
+a wrong return. Use the actual sequence of its $L_n$ letters. Starting
+at the sampled $w$ at the beginning of the test, replay just their affine
+operations in $\R^3$ with $z$ frozen at its value there. At each step
+the sampled $w$ satisfies the affine formula with an additive error at
+most $C(\sqrt{a_i}+\Delta_n)$. Indeed the terms involving $z$ are
+translations, and \eqref{eq:symbols} and the sampled states are in the
+charts. The extra step in $H_n$ ensures that even the output of the
+last operation of the test is among the sampled inputs near the boxes.
+
+The linear parts on $w$ are orthogonal matrices times powers of $b$.
+In the outer word without insertions the cumulative exponents range
+from $-n-1$ to $0$, starting and ending at $0$. Any consecutive segment
+of that word therefore has norm at most $b^{n+1}$. In the actual block
+there are at most $\lfloor n/16\rfloor$ additional slots. The outer
+slots in any segment are consecutive in the outer word, and each
+additional slot increases the exponent by at most one. Every product
+on a segment has norm at most $b^{n+1+\lfloor n/16\rfloor}$.
+Consequently the uniform replay error is bounded by
+\begin{equation}\label{eq:replay}
+ C L_n b^{n+1+\lfloor n/16\rfloor}\Delta_n
+ \le C' n^7\,2^{-n/2}=o(1).
+\end{equation}
+In particular the exact replay meets the enlarged bounds of
+Lemma~\ref{lem:exact}. The test gives distance at most $12 b^{-n}$
+at its start. Now \eqref{eq:clockerror} proves the assertion throughout.
+
+\end{proof}
+
+\begin{prop}[Two consequences of the bound]\label{prop:core}
+There is a constant $C$ such that the following hold.
+\begin{enumerate}
+\item For paths of sufficiently large duration with both endpoints on
+the section over $K$,
+\begin{equation}\label{eq:chargebase}
+ |\tau(z_{\rm end})-\tau(z_{\rm start})|\le C D(\xi).
+\end{equation}
+\item If $D(\xi_j)\to0$ and durations tend to infinity, then all the
+$z$ coordinates along each path approach $K$ uniformly and the variation
+between the $\tau$ values of \emph{any} two nearest points to any two
+positions tends to zero.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+For large cost the first bound is immediate by boundedness.
+For small cost use Lemma~\ref{lem:sampling}, Lemma~\ref{lem:detection}
+and Theorem~\ref{thm:charge} with \eqref{eq:parameters}.
+In the second assertion the number of full steps tends to infinity.
+By \eqref{eq:summation}, the largest sampled distance to $K$ tends
+to zero and so does the sum of absolute changes of the nearest-point
+values. Any unsampled point is within $C\sqrt{D(\xi_j)}$ in the $z$
+coordinate of a sample, since $\dot z=0$ for $V$. The assertion follows
+by \eqref{eq:flat} and the triangle inequality.
+\end{proof}

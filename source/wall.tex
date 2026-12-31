@@ -1,0 +1,93 @@
+\section{A lower bound independent of duration}\label{sec:wall}
+
+The following elementary estimate explains the exponent eight in
+\eqref{eq:basecost}. It converts drift in a scalar variable into a
+penalty on the other variables without restricting the time of travel.
+
+\begin{lem}[Scalar drift estimate]\label{lem:scalar}
+On a region with smooth bounded coordinates and bounded first derivatives
+suppose a smooth bounded vector field $X$ and smooth $U\ge0,r$ satisfy
+\[
+ Xr\ge c_0(r^2+U),\qquad c_0>0 .
+\]
+Then there is a smooth $F$ with $|F|\le C |r|$ such that
+\[
+ XF\ge c(r^4+U^8),\qquad |dF|^2\le C(r^4+U^8).
+\]
+In particular, for a path entirely in this region,
+\begin{equation}\label{eq:drift}
+ \int(r^4+U^8)\dd s
+ \le C\left(|r_{\rm start}|+|r_{\rm end}|+
+                      \int|\dot x-X(x)|^2\dd s\right).
+\end{equation}
+\end{lem}
+\begin{proof}
+Take $F=r^3/3+\beta rU^7$ for a sufficiently small fixed $\beta>0$.
+Then
+\[
+ XF\ge c_0(r^4+\beta U^8)-C\beta |r|U^6 .
+\]
+Young's inequality gives $C |r|U^6\le(c_0/2)U^8+C' r^4$.
+The gradient bound follows by squaring the terms $r^2$, $U^7$
+and $rU^6$, using boundedness. Along the path the possible loss
+$|dF|\,|\dot x-X|$ is absorbed by half the lower bound and a constant
+times the squared error. Integration proves \eqref{eq:drift}.
+\end{proof}
+
+\begin{thm}\label{thm:flow}
+For the $C^\infty$ vector field $X$ in \eqref{eq:XY} on the twelve-torus
+the Mather quotient of $L_X$ is homeomorphic to $[0,1]$. If $s<t$ the
+Peierls cost from the representative of $s$ to that of $t$ in
+Lemma~\ref{lem:image} is strictly positive.
+\end{thm}
+\begin{proof}
+Write $z_s=\gamma(s)$ and $z_t=\gamma(t)$. Suppose arbitrarily small
+squared velocity cost suffices to go between these representatives,
+both at $r=0$. Fix disjoint closed neighborhoods $N_0,N_1$ of $o,e$
+in $Z$ such that the compact sets
+\[
+ A_0=N_0\cup\{z_s\},\qquad A_1=N_1\cup\{z_t\}
+\]
+are disjoint and
+$\max\tau(A_0\cap K)<\min\tau(A_1\cap K)$. This is possible by
+\eqref{eq:bi}. Extend $r$ continuously by $1$ outside the disk.
+
+Fix $0<\delta<1/2$. In a candidate path take its last visit to
+$r=\delta$, using the start if there is none. From there take the
+first subsequent visit to $r=-\delta$, using the end if there is none.
+This portion stays in $|r|\le\delta$. If its starting level is $\delta$,
+the descent to $\delta/2$ must meet $z\in N_0$ when the cost is sufficiently
+small depending on $\delta$. Indeed outside $N_0$ in this closed band
+$Xr$ is bounded below by some $m_\delta>0$ by the term $\psi(r)f_0$.
+On a descent of duration $\ell$ and squared error $E$ the inequality
+\[
+ \delta/2+m_\delta\ell\le C\sqrt{\ell E}
+\]
+would force a positive cost. Similarly any final descent from $-\delta/2$
+to $-\delta$ must visit $N_1$ in that band. Use the first positive
+half-level hit and the last negative half-level hit so the two visits
+are ordered. For a missing descent the corresponding original endpoint
+already lies over $A_0$ or $A_1$.
+
+We have thus found, in $|r|\le\delta$, a portion from $A_0$ to $A_1$.
+Stop at its first hit of $A_1$ and start at its last preceding hit of
+$A_0$. In the open interval between them the $z$ coordinate avoids
+$N_0\cup N_1$. Therefore $Xr\ge c_0(r^2+U)$ by
+\eqref{eq:R}--\eqref{eq:radial}, with $c_0$ independent of $\delta$,
+and $\dot\xi=V(\xi)$ for the uncontrolled field, since $\lambda=1$
+there. Lemma~\ref{lem:scalar} shows that the base path on this interval
+has
+\begin{equation}\label{eq:middle}
+ D(\xi)\le C(\delta+E_{\rm total}).
+\end{equation}
+
+Take $\delta\downarrow0$, choosing each total cost small enough for both
+descent tests and tending to zero. The selected portions have durations
+tending to infinity because $d(A_0,A_1)>0$ and $Xz=0$. Their base costs
+tend to zero by \eqref{eq:middle}. Proposition~\ref{prop:core}(2) implies,
+on passing to a subsequence, that the two limiting $z$ endpoints are
+in $K$ with equal $\tau$ values. This contradicts the choice of
+$A_0,A_1$. It proves positivity even for the free-time infimum.
+Lemma~\ref{lem:image} now gives a continuous bijection from a compact
+interval onto the metric quotient, hence a homeomorphism.
+\end{proof}

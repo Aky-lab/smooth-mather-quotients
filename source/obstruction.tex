@@ -1,0 +1,61 @@
+\section{An inequality for paths at many scales}\label{sec:obstruction}
+
+Let $Z$ be a compact metric space and $K\ne\varnothing$ a compact subset.
+Fix $b>1$, $p\ge2$ and $\tau:K\to\R$ such that
+\begin{equation}\label{eq:flat}
+ |\tau(k)-\tau(k')|\le C\,d(k,k')^p \quad(k,k'\in K).
+\end{equation}
+Consider finite paths $z_0,\ldots,z_m$ in $Z$ with nonnegative costs
+$a_0,\ldots,a_{m-1}$. Write $A(I)=\sum_{j\in I}a_j$ for integer intervals
+$I\subset[0,m)$, and $A$ for the total. Assume
+$d(z_i,z_{i+1})\le C\sqrt{a_i}$. Let $H_n$ be positive integers and
+$e_n>0$ for $n\ge n_0$. Suppose that each interval $I=[i,i+H_n)$ in the
+path satisfies the implication
+\begin{equation}\label{eq:test}
+ A(I)\le e_n\quad\Longrightarrow\quad
+ \max_{i\le j\le i+H_n}d(z_j,K)\le C_0 b^{-n}.
+\end{equation}
+All constants are independent of $m$ and the path. Such an implication
+says that a long enough visit away from $K$ has a definite cost at its
+own scale. The test intervals need not be disjoint or nested.
+
+\begin{thm}[Summation of the costs]\label{thm:charge}
+Assume that
+\begin{equation}\label{eq:budget}
+ \sum_{n\ge n_0}\frac{H_n b^{-pn}}{e_n}<\infty .
+\end{equation}
+For any choices of nearest points $k_i\in K$ we have
+\begin{align}
+ \sum_{i=0}^m d(z_i,K)^p
+ +\sum_{i=0}^{m-1}|\tau(k_{i+1})-\tau(k_i)|
+ &\le C_1\big(A+\rho(m)\big),\label{eq:summation}\\
+ \rho(m)&=(m+1)\sum_{n:H_n>m} b^{-pn} .\nonumber
+\end{align}
+In particular $\rho(m)\to0$ if $H_n$ grows at most polynomially.
+If $z_0\in K$ and $\sup_n b^n\sqrt{H_n e_n}<\infty$, one may take
+$\rho=0$.
+\end{thm}
+\begin{proof}
+Put $N_n=\#\{j:d(z_j,K)>C_0 b^{-n}\}$, enlarging $C_0$ when needed.
+If $H_n\le m$, assign to each such $j$ the interval starting at
+$\min(j,m-H_n)$ of length $H_n$. It has cost $>e_n$. An edge belongs to
+at most $2H_n+1$ assigned intervals counting repetitions, so
+$N_ne_n\le(2H_n+1)A$. For $H_n>m$ use $N_n\le m+1$. In the last case
+of the theorem, $A\le e_n$ then implies $N_n=0$ by Cauchy--Schwarz,
+and otherwise $N_n\le H_n A/e_n$.
+
+On the bounded range $0\le r\le\diam Z$ we have
+$r^p\le C\sum_{n\ge n_0} b^{-pn}\ind_{\{r>C_0 b^{-n}\}}$
+by taking the first nonzero term. Summing proves the estimate for distances.
+The estimate for variation follows by \eqref{eq:flat}, the triangle inequality
+through $z_i,z_{i+1}$ and $d(z_i,z_{i+1})^p\le C'a_i$.
+\end{proof}
+
+We will use
+\begin{equation}\label{eq:parameters}
+ b=2^{16},\qquad p=9/4,\qquad e_n=2^{-35n},\qquad H_n=O(n^{12}).
+\end{equation}
+Here $b^{-pn}/e_n=2^{-n}$. A single predetermined test scale would
+give a bound growing linearly in the duration of a path. The estimate
+\eqref{eq:summation} is uniform even if a competitor takes arbitrarily
+long to move between two points of $K$.

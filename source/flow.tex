@@ -1,0 +1,75 @@
+\section{A vector field without a potential}\label{sec:flow}
+
+We now encode the cost in a smooth vector field and give the flow a
+single chain component. Let
+\[
+ P=B\times(\R/4\Z)^2,\qquad q\in(\R/4\Z)^2,\qquad
+ r=2|q|^2-1\quad (|q|\le1).
+\]
+Use the Euclidean unit disk in the indicated chart. The two closed
+connected sets
+\[
+ S_-=B\times\{0\},\qquad S_+=B\times\{|q|\ge1\}
+\]
+will consist of stationary points. In the annulus $0<|q|<1$ let
+$\varphi$ be the direction of $q$. Choose smooth functions $f_0,f_1\ge0$
+of $z$ with unique zeros $o,e$ respectively. For instance use sums of
+squared sines of half angular differences. Let $\psi(s)=\exp(-1/s^2)$
+for $s>0$ and zero otherwise. Put
+\begin{equation}\label{eq:R}
+ R(\xi,r)=U(\xi)+r^2 f_0(z)f_1(z)
+              +\psi(r)f_0(z)+\psi(-r)f_1(z).
+\end{equation}
+Choose $\lambda$ positive inside $(-1,1)$, flat and zero at and beyond
+both ends, and identically one for $|r|\le1/2$.
+On the annulus define vector fields on $P$ by
+\begin{equation}\label{eq:XY}
+ X=(\lambda(r)V(\xi),\,\lambda(r)q R(\xi,r)),\qquad
+ Y=(0,\,\lambda(r)q(2\cos\varphi-r\sin\varphi)).
+\end{equation}
+Extend both by zero on $S_-\cup S_+$. Flatness gives smoothness, including
+at the disk center where angle derivatives grow at most polynomially.
+Write $X_c=X+cY$. The angle is constant along each orbit in the annulus
+and there
+\begin{equation}\label{eq:radial}
+ \dot r=2(1+r)\lambda(r)\big(R(\xi,r)+c(2\cos\varphi-r\sin\varphi)\big).
+\end{equation}
+
+We study the Ma\~n\'e Lagrangian $L_X(x,v)=\tfrac12|v-X(x)|^2$ for the
+flat metric on $P$. Constants solve the critical equation in class zero.
+The next two lemmas identify all possible classes and separate their
+parameters.
+
+\begin{lem}\label{lem:image}
+The quotient for $L_X$ is a continuous image of $[0,1]$. A representative
+for parameter $s$ is obtained by taking $p(\omega,0)$ over $\gamma(s)$,
+$t=0$, $r=0$ and any direction $\varphi$. Parameter $0$ has the class
+of $S_+$ and parameter $1$ the class of $S_-$.
+\end{lem}
+\begin{proof}
+At $r=0$ the full zero-cost orbits of the preceding construction with
+$U=0$ lift to $X$ orbits. The splicing and Lipschitz segment arguments of
+Lemma~\ref{lem:codes} apply directly at this fixed radius. Changing the
+direction is a Lipschitz path of recurrent points and hence does not
+change class. Thus the continuous map from the address space descends
+to $[0,1]$ as in Theorem~\ref{thm:base}.
+
+At $z=o$ with $U=0$ on the whole base trajectory, $R=0$ at every
+$r\ge0$. At $z=e$ the same holds at every $r\le0$. The representatives
+at those endpoints therefore lift at all these radii, with constant
+time rescaling by $\lambda(r)$ in the interior. Moving along the straight
+radius gives a Lipschitz path of recurrent points all the way to the
+stationary region. Each of $S_+$ and $S_-$ is connected by piecewise
+smooth stationary paths.
+
+Finally every static class contains a minimal compact invariant set
+for $X$, by Lemma~\ref{lem:action} and compactness. If it misses the
+stationary sets, the radius, nondecreasing along orbits, is constant
+on the minimal set by recurrence and density. Thus $R=0$, so $U=0$
+and at a nonzero $r$ the corresponding endpoint condition on $z$ holds.
+Intersect with the time section and take a minimal set of its return
+map. As before it contains a bi-recurrent point over $\theta_*$.
+Lemma~\ref{lem:codes} uses only splicing at fixed $z$ and segments in
+$w$ at fixed $z$. Its argument therefore lifts at this radius and
+direction, with positive constant time rescaling. This proves surjectivity.
+\end{proof}

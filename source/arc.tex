@@ -1,0 +1,120 @@
+\section{An arc and a reversible test}\label{sec:arc}
+
+We construct $K$ with an extra separation property that allows a test
+of membership to reuse three real coordinates arbitrarily often.
+
+\begin{lem}\label{lem:arc}
+For $b,p$ in \eqref{eq:parameters}, there is an arc $K=\gamma([0,1])$
+in $\R^3$, with endpoints $o=0$ and $e=(1,0,0)$, such that
+\begin{equation}\label{eq:bi}
+ c|t-s|^{1/p}\le|\gamma(t)-\gamma(s)|\le C|t-s|^{1/p}.
+\end{equation}
+It is the attractor of $M=b^p=2^{36}$ ordered similarities
+$F_j(w)=(v_j+O_j w)/b$ with $v_j\in\Z^3$ and $O_j$ signed permutation
+matrices of determinant one. Write $F_P=F_{j_1}\circ\cdots\circ F_{j_n}$
+for a word $P=j_1\cdots j_n$. For any two different words $P,Q$ of
+the same length $n$,
+\begin{equation}\label{eq:tail}
+ |F_P(w)-F_Q(w)|\ge b^{-n}/5
+ \quad\text{if}\quad \dist(w,[o,e])\le1/4 .
+\end{equation}
+Moreover $K\subset\{w:\dist(w,[o,e])\le1/8\}$.
+\end{lem}
+\begin{proof}
+Before scaling, follow the integer $x$-axis from $0$ to $b$. At each of
+the $b/2$ levels $b/4\le x<3b/4$ replace the vertex by a simple path
+visiting $2b^{5/4}-1$ vertices in the transverse square
+$\{0,\ldots,2b^{5/8}-1\}^2$. Take the indicated initial part of a
+row-by-row snake starting at the origin and reverse it on alternate
+levels. Connect consecutive levels by unit steps in $x$. The last
+transverse path ends at the transverse origin. There are exactly
+$b+(b/2)(2b^{5/4}-2)=M$ unit edges. Use each starting vertex $v_j$
+and a signed permutation $O_j$ carrying $e$ to the oriented edge,
+choosing the spare signs to give determinant one.
+
+After division by $b$ the images under all $F_j$ of the double cone
+\[
+ 0\le x\le1,\qquad |(y,z)|\le\tfrac14\min(x,1-x)
+\]
+lie in that cone. This is immediate along the initial and final straight
+parts. For edges in or joining the middle levels the transverse distance
+is at most $2\sqrt2\,b^{-3/8}+1/(8b)<0.045$, while the axial
+distance from an end is at least $1/4-2/b$. Nonadjacent image cones
+have distance at least $3/(4b)$, since disjoint unit lattice edges
+have distance at least one. Adjacent cones intersect only at their
+shared end, with rays from that point separated by an angle at least
+$\pi/2-2\arctan(1/4)$.
+
+Replacing each of $M$ equal parameter intervals with the corresponding
+image of a continuous path from $o$ to $e$ is a contraction in the
+uniform norm. Its fixed path lies in the cone. At the left endpoint
+the two bounds in \eqref{eq:bi} follow by removing repeated first
+intervals until the point lies in the union of the other children,
+a positive distance from $o$. The same holds at the right endpoint.
+For two parameters, remove common initial intervals. Nonadjacent children
+give the bounds by separation and diameter. For adjacent ones use the
+angle bound and add the two endpoint estimates at their shared vertex.
+Removing one interval scales lengths by $b$ and parameter distances by
+$M$, proving \eqref{eq:bi} and injectivity.
+
+At level $n$ the ordered segments $F_P([o,e])$ form a path of lattice
+edges of mesh $b^{-n}$. Its vertices are the images of the successive
+subdivision parameters and hence all distinct. Nonadjacent segments have
+distance at least the mesh. On consecutive segments the two points at
+the same relative position $t$ have distance at least
+$b^{-n}\sqrt{(1-t)^2+t^2}$. Indeed the directions agree or are orthogonal.
+Approximating $w$ by its nearest point on $[o,e]$ costs at most half a
+mesh in total, and $1/\sqrt2-1/2>1/5$. This proves \eqref{eq:tail}.
+\end{proof}
+
+Set $\tau=\gamma^{-1}$, so \eqref{eq:flat} holds. An \emph{address}
+$\omega=(j_1,j_2,\ldots)$ specifies the point in all its successive
+images $F_{j_1\cdots j_n}(K)$. The address space with its product topology
+maps continuously onto $K$. Write $\pi\omega$ for its point.
+
+\subsection{The elementary operations}
+
+One coordinate $z\in[-2,2]^3$ remains fixed. Another $w\in[-4,4]^3$
+can change. The finite alphabet consists of the following affine
+operations on $w$. The last two types allow a choice of letter $j$.
+\[
+\begin{array}{c|ccccc|cc}
+ \text{type} & I&C&E&A&S&R_j&D_j\\ \hline
+ w\mapsto & w&w/b&bw&w+z&w-z& F_j^{-1}(w)&F_j(w)
+\end{array}
+\]
+A letter of type $D$ also requires its input to satisfy
+$\dist(w,[o,e])\le 1/5$. A test of order $n$ has the prescribed types
+\begin{equation}\label{eq:word}
+ C^{n+1}\ A\ R^n\ D^n\ S\ E^{n+1}.
+\end{equation}
+An arbitrary number of idle steps $I$ and complete tests can be inserted
+between the operations. We always use finite nesting.
+
+\begin{lem}[Exact tests]\label{lem:exact}
+Assume that all states of a test including its ends satisfy
+$\norm{w}_\infty\le5$ and that all $D$ inputs have distance at most
+$1/4$ from $[o,e]$. Then the test is the identity on the starting state,
+each list of $D$ letters reverses its list of $R$ letters, and for the
+outer test $\dist(z,K)\le 12b^{-n}$.
+Conversely if $z=\pi\omega$, choose the first $n$ digits of $\omega$
+for every order-$n$ test and reverse them. From every initial
+$\norm{w}_\infty\le4$, all steps stay in the original box and meet the
+original input restrictions. This holds for arbitrary finite nesting.
+\end{lem}
+\begin{proof}
+By induction delete the completed inner tests. Write $w_0,w_1$ for
+the starting and ending states and $w_*$ for the value just before
+the first $D$. If $P$ is the list read and $Q$ the reverse of the
+list used to return, direct substitution gives
+\[
+ F_P(w_*)=z+b^{-n-1}w_0,\qquad F_Q(w_*)=z+b^{-n-1}w_1.
+\]
+Their distance is at most $10\sqrt3\,b^{-n-1}$, so \eqref{eq:tail}
+forces $P=Q$. Thus $w_0=w_1$. Comparison with $F_P(o)\in K$ gives the
+distance bound. Conversely the $k$th read gives a point of $K$ plus
+an error of norm at most $4\sqrt3\,b^{k-n-1}$. All these states meet
+even the $D$ restriction. The return visits the same states in reverse,
+and the contractions and their inverses preserve the stated bounds
+along the test. Apply this argument recursively at each insertion.
+\end{proof}
