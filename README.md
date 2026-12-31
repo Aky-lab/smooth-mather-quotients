@@ -1,6 +1,6 @@
 # A Complete Classification of Smooth Mather Quotients
 
-[Preprint v1.2](paper.pdf) · [LaTeX](source/main.tex) · [Changes](CHANGELOG.md)
+[Preprint v1.3](paper.pdf) · [LaTeX](source/main.tex) · [Changes](CHANGELOG.md)
 
 We classify the spaces that occur as Mather quotients of smooth autonomous Tonelli systems. A smooth example on a ten-dimensional torus has an interval quotient. For each fixed covering dimension bound, a single Riemannian metric realizes every nonempty compact metrizable space within that bound as the cohomology class varies.
 

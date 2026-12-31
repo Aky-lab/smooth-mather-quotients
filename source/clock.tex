@@ -41,6 +41,8 @@ Exclude the positions where the first or the last slot center belongs to
 any old arc, a set of measure at most $2\cdot10^{-6}$. The expected number
 of occupied centers is at most $10^{-6}L_n$, so the set where this number
 exceeds $\lfloor n/16\rfloor$ has measure at most $80\cdot10^{-6}$.
+Indeed the first excluded count is greater than $n/16$, so Markov's
+inequality gives this bound using $L_n\le5n$.
 Finally exclude every position with any of its $L_n$ centers within
 $3\delta_n$ of any old endpoint. The measure excluded here is at most
 $12\delta_n L_n\sum_{16\le j<n} L_j<1/10$. We may even exclude

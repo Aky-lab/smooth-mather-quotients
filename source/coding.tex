@@ -47,8 +47,17 @@ letters with negative indices of one to the letters with nonnegative
 indices of the other. The $w$ equations still hold, and
 \eqref{eq:horseshoe} gives valid strip coordinates. The new orbit
 approaches the first orbit in negative time and the second in positive
-time at section hits. Bi-recurrence and short connections give zero
-Peierls cost. Interchange the orbits for the reverse cost. This applies
+time at section hits. To see precisely where recurrence enters, denote
+the two original section points by $x,y$ and the spliced point by $q$.
+Write $F$ for the return map. Choose independently $m_k,n_k\to\infty$
+with $F^{-m_k}x\to x$ and $F^{n_k}y\to y$. By the two asymptotic
+relations, $F^{-m_k}q\to x$ and $F^{n_k}q\to y$. Join $x$ to the first
+point, follow the spliced orbit at zero cost, then join the second point
+to $y$. The two connections cost at most
+$C(d(x,F^{-m_k}q)+d(F^{n_k}q,y))$ by the unit-speed estimate in
+Section~\ref{sec:action}. The elapsed time tends to infinity, giving
+$h(x,y)=0$. Splicing in the opposite order gives $h(y,x)=0$.
+Only the original orbits need to recur. This applies
 both to different addresses over one point and to any other admissible
 bi-recurrent input with matching $z,w$. For the latter, $z\in K$
 follows from Lemma~\ref{lem:detection} on arbitrarily long zero-cost
@@ -96,6 +105,13 @@ argument in Lemma~\ref{lem:codes} gives passage between the two
 codes along orbits with $U^{(j)}=0$, up to vanishing corrections at both
 ends. Make the corrections on fixed units of time, so $U\le\eta$ and
 the squared velocity cost tends to zero. A finite chain of overlapping
-balls joins the endpoint codes by connectedness of $K$. Concatenate
-the finitely many passages.
+balls joins the endpoint codes by connectedness of $K$. Indeed, distinct
+components of the overlap graph would separate $K$, since every ball
+meets $K$. Fix this chain before choosing the accuracy of the passages.
+If there are $N$ segments and changes of code in total, give each a budget
+$\eps/N$. On a segment of length $D$, taking $k$ equal steps costs at
+most $CD^2/k$ in total. For large $k$ each corrected unit stays uniformly
+close to an orbit on which $U\le\eta/4$. The same margin applies at
+both ends of a change of code. Thus the finite concatenation satisfies
+both bounds, with no restriction on how $N$ depends on $\eta$.
 \end{proof}
